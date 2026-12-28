@@ -26,7 +26,7 @@ export default {
       const e = [x * .25, 0, z * .4];
       P('plate', at([x, -TOP - .25, z], cyl(5.5, .5, COL.metal, [0, 0, 0], 'y', true)), 3, { n: i + 1, sub: i, enter: [0, -18, 0], explode: [e[0], 13, e[2]] });
       P('screws', group(...[0, 1, 2, 3, 4].map(k => { const a = k * Math.PI * 2 / 5; return cyl(.45, .5, COL.dark, [x + 4.3 * Math.cos(a), -TOP - .7, z + 4.3 * Math.sin(a)], 'y', true); })), 3, { sub: 4 + i, enter: [0, -12, 0], explode: [e[0], 8, e[2]] });
-      P('leg', at([x, -TOP - 35, z], cyl(2, 69, COL.dark, [0, -.2, 0], 'y', true)), 4, { n: i + 1, sub: i * 1.4, enter: [0, -28, 0], spin: 2, explode: [e[0], 0, e[2]] });
+      P('leg', at([x, -TOP - 35, z], cyl(2, 69, COL.white, [0, -.2, 0], 'y', true)), 4, { n: i + 1, sub: i * 1.4, enter: [0, -28, 0], spin: 2, explode: [e[0], 0, e[2]] });
       addPart({ key: 'foot', n: i + 1, step: 6, sub: i, obj: at([x, .6, Z0 + z], cyl(2.3, 1.2, '#2c3138', [0, 0, 0], 'y', false)), enter: [0, 0, 0], spin: 2, explode: [e[0], 0, e[2]] });
     });
 

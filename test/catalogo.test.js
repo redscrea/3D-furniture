@@ -132,6 +132,10 @@ check('legal: cada idioma tiene aviso legal, privacidad, cookies y condiciones',
     for (const s of ['legal', 'privacy', 'cookies', 'terms']) assert.ok(articles[l].includes(`data-sec="${s}"`), `legal.html (${l}): falta la sección ${s}`);
   }
 });
+check('la web solo tiene tema oscuro', () => {
+  for (const f of ['base.css', 'catalog.css', 'styles.css', 'legal.css']) assert.ok(!/prefers-color-scheme|data-theme|color-scheme:\s*light/.test(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')), `${f}: tiene estilos de tema claro`);
+  for (const f of ['index.html', 'montaje.html', 'legal.html']) assert.ok(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('<meta name="color-scheme" content="dark">'), `${f}: falta <meta name="color-scheme" content="dark">`);
+});
 check('legal: los nombres de producto del catálogo aparecen en la frase de marcas', () => {
   const names = [...new Set(MODELS.flatMap(m => m.name.split('+').map(n => n.trim())))];
   for (const l of LANGS) for (const n of names) assert.ok(articles[l].includes(n), `legal.html (${l}): añade «${n}» a la lista de marcas`);

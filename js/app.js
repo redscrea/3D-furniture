@@ -63,26 +63,20 @@ scene.add(sun);
 const floorMat = SHOT ? new THREE.ShadowMaterial({ opacity: .16 }) : new THREE.MeshStandardMaterial({ roughness: 1 });
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), floorMat);
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-let grid;
 const wallMat = new THREE.MeshStandardMaterial({ roughness: 1 });
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(800, 330), wallMat);
 wall.position.set(0, 165, -1.6); wall.receiveShadow = true; scene.add(wall);
 
-function applyTheme() {
-  if (SHOT) { scene.background = null; return; }
+/* Colores de la escena: salen de base.css (la web solo tiene tema oscuro). En modo miniatura el fondo es transparente. */
+if (!SHOT) {
   const cs = getComputedStyle(document.documentElement);
   const v = n => cs.getPropertyValue(n).trim();
   scene.background = new THREE.Color(v('--stage'));
   floorMat.color.set(v('--floor'));
   wallMat.color.set(v('--wall'));
-  if (grid) scene.remove(grid);
-  const dark = cs.colorScheme.includes('dark');
-  grid = new THREE.GridHelper(1200, 48, dark ? 0x39424c : 0xc5cac2, dark ? 0x2c343d : 0xcfd3cb);
+  const grid = new THREE.GridHelper(1200, 48, 0x39424c, 0x2c343d);
   grid.position.y = 0.05; scene.add(grid);
 }
-applyTheme();
-new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
 /* =================== Geometría (herramientas para los modelos) =================== */
 const edgeMat = new THREE.LineBasicMaterial({ color: 0x26303a, transparent: true, opacity: .42 });
