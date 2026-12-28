@@ -33,14 +33,16 @@ es: {
     partial: 'Nada coincide del todo con «{q}». Estos son los más parecidos:',
     noneTitle: 'No encontramos «{q}»',
     noneText: 'Todavía hay pocos muebles. Prueba con el nombre de IKEA (por ejemplo KALLAX, LACK o ANKARUDDEN), con el tipo de mueble o con una medida como 77x147.',
+    pickSize: '{n} tamaños. Elige el tuyo:',
     showAll: 'Ver todos los muebles',
     steps: '{n} pasos', articles: '{n} artículos', combo: 'Combinación', open: 'Ver montaje →',
     soon: 'Iremos añadiendo más muebles poco a poco.',
     footer: 'Prototipo independiente, sin relación con IKEA. Los nombres de producto pertenecen a sus dueños. Sigue siempre el manual en papel ante cualquier duda.',
     slash: 'Pulsa / para buscar'
   },
-  cats: { shelf: 'Estanterías', desk: 'Escritorios', table: 'Mesas', wardrobe: 'Armarios' },
-  catOne: { shelf: 'Estantería', desk: 'Escritorio', table: 'Mesa', wardrobe: 'Armario' }
+  cats: { shelf: 'Estanterías', desk: 'Escritorios', table: 'Mesas', wardrobe: 'Armarios', drawers: 'Cómodas', bed: 'Camas', chair: 'Sillas' },
+  catOne: { shelf: 'Estantería', desk: 'Escritorio', table: 'Mesa', wardrobe: 'Armario', drawers: 'Cómoda', bed: 'Cama', chair: 'Silla' },
+  sections: { shelves: 'Estanterías', tables: 'Mesas y escritorios', storage: 'Armarios y cómodas', bedsChairs: 'Camas y sillas' }
 },
 en: {
   langName: 'English', brand: 'Assembly <span>3D</span>', langLabel: 'Language',
@@ -72,14 +74,16 @@ en: {
     partial: 'Nothing matches “{q}” exactly. These are the closest:',
     noneTitle: 'No results for “{q}”',
     noneText: 'There isn’t much furniture here yet. Try the IKEA name (for example KALLAX, LACK or ANKARUDDEN), the type of furniture or a size like 77x147.',
+    pickSize: '{n} sizes. Pick yours:',
     showAll: 'Show all furniture',
     steps: '{n} steps', articles: '{n} products', combo: 'Combination', open: 'See assembly →',
     soon: 'More furniture is on its way.',
     footer: 'Independent prototype, not affiliated with IKEA. Product names belong to their owners. If in doubt, always follow the paper manual.',
     slash: 'Press / to search'
   },
-  cats: { shelf: 'Shelving', desk: 'Desks', table: 'Tables', wardrobe: 'Wardrobes' },
-  catOne: { shelf: 'Shelving unit', desk: 'Desk', table: 'Table', wardrobe: 'Wardrobe' }
+  cats: { shelf: 'Shelving', desk: 'Desks', table: 'Tables', wardrobe: 'Wardrobes', drawers: 'Chests of drawers', bed: 'Beds', chair: 'Chairs' },
+  catOne: { shelf: 'Shelving unit', desk: 'Desk', table: 'Table', wardrobe: 'Wardrobe', drawers: 'Chest of drawers', bed: 'Bed', chair: 'Chair' },
+  sections: { shelves: 'Shelving', tables: 'Tables and desks', storage: 'Wardrobes and drawers', bedsChairs: 'Beds and chairs' }
 },
 fr: {
   langName: 'French', brand: 'Montage <span>3D</span>', langLabel: 'Langue',
@@ -111,14 +115,16 @@ fr: {
     partial: 'Rien ne correspond exactement à « {q} ». Voici les plus proches :',
     noneTitle: 'Aucun résultat pour « {q} »',
     noneText: 'Il y a encore peu de meubles. Essayez le nom IKEA (par exemple KALLAX, LACK ou ANKARUDDEN), le type de meuble ou des dimensions comme 77x147.',
+    pickSize: '{n} tailles. Choisissez la vôtre :',
     showAll: 'Voir tous les meubles',
     steps: '{n} étapes', articles: '{n} articles', combo: 'Combinaison', open: 'Voir le montage →',
     soon: 'D’autres meubles arrivent bientôt.',
     footer: 'Prototype indépendant, sans lien avec IKEA. Les noms de produits appartiennent à leurs propriétaires. En cas de doute, suivez toujours la notice papier.',
     slash: 'Appuyez sur / pour chercher'
   },
-  cats: { shelf: 'Étagères', desk: 'Bureaux', table: 'Tables', wardrobe: 'Armoires' },
-  catOne: { shelf: 'Étagère', desk: 'Bureau', table: 'Table', wardrobe: 'Armoire' }
+  cats: { shelf: 'Étagères', desk: 'Bureaux', table: 'Tables', wardrobe: 'Armoires', drawers: 'Commodes', bed: 'Lits', chair: 'Chaises' },
+  catOne: { shelf: 'Étagère', desk: 'Bureau', table: 'Table', wardrobe: 'Armoire', drawers: 'Commode', bed: 'Lit', chair: 'Chaise' },
+  sections: { shelves: 'Étagères', tables: 'Tables et bureaux', storage: 'Armoires et commodes', bedsChairs: 'Lits et chaises' }
 },
 nl: {
   langName: 'Dutch', brand: 'Montage <span>3D</span>', langLabel: 'Taal',
@@ -150,14 +156,16 @@ nl: {
     partial: 'Niets komt precies overeen met ‘{q}’. Dit lijkt er het meest op:',
     noneTitle: 'Geen resultaten voor ‘{q}’',
     noneText: 'Er staan nog maar weinig meubels in. Probeer de IKEA-naam (bijvoorbeeld KALLAX, LACK of ANKARUDDEN), het soort meubel of een afmeting zoals 77x147.',
+    pickSize: '{n} maten. Kies de jouwe:',
     showAll: 'Alle meubels bekijken',
     steps: '{n} stappen', articles: '{n} artikelen', combo: 'Combinatie', open: 'Bekijk de montage →',
     soon: 'Er komen geleidelijk meer meubels bij.',
     footer: 'Onafhankelijk prototype, niet verbonden aan IKEA. Productnamen zijn van hun eigenaars. Volg bij twijfel altijd de papieren handleiding.',
     slash: 'Druk op / om te zoeken'
   },
-  cats: { shelf: 'Open kasten', desk: 'Bureaus', table: 'Tafels', wardrobe: 'Kledingkasten' },
-  catOne: { shelf: 'Open kast', desk: 'Bureau', table: 'Tafel', wardrobe: 'Kledingkast' }
+  cats: { shelf: 'Open kasten', desk: 'Bureaus', table: 'Tafels', wardrobe: 'Kledingkasten', drawers: 'Ladekasten', bed: 'Bedden', chair: 'Stoelen' },
+  catOne: { shelf: 'Open kast', desk: 'Bureau', table: 'Tafel', wardrobe: 'Kledingkast', drawers: 'Ladekast', bed: 'Bed', chair: 'Stoel' },
+  sections: { shelves: 'Open kasten', tables: 'Tafels en bureaus', storage: 'Kledingkasten en ladekasten', bedsChairs: 'Bedden en stoelen' }
 }
 };
 
@@ -178,5 +186,10 @@ export const CAT_KEYWORDS = {
           'tafel', 'bijzettafel', 'salontafel'],
   wardrobe: ['armario', 'ropero', 'guardarropa', 'armario ropero', 'ropa',
              'wardrobe', 'closet', 'clothes', 'armoire', 'garde robe', 'penderie', 'vêtements',
-             'kledingkast', 'kleerkast', 'garderobekast', 'hangkast', 'kleding']
+             'kledingkast', 'kleerkast', 'garderobekast', 'hangkast', 'kleding'],
+  drawers: ['cómoda', 'cajonera', 'cajones', 'chest of drawers', 'dresser', 'drawer unit', 'drawers',
+            'commode', 'tiroirs', 'ladekast', 'commode', 'lades'],
+  bed: ['cama', 'estructura de cama', 'dormitorio', 'bed', 'bed frame', 'bedroom', 'lit', 'cadre de lit', 'chambre',
+        'bedframe', 'ledikant', 'slaapkamer'],
+  chair: ['silla', 'silla de comedor', 'asiento', 'chair', 'dining chair', 'seat', 'chaise', 'siège', 'stoel', 'eetkamerstoel']
 };

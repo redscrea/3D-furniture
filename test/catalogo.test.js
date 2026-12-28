@@ -2,7 +2,7 @@
 // Ejecutar con: npm run test:catalogo
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { MODELS, CATS, modelUrl, thumbOf } from '../models/index.js';
+import { MODELS, CATS, SECTIONS, FAMILIES, MAX_MODELS, groupFamilies, modelUrl, thumbOf } from '../models/index.js';
 import { T, LANGS } from '../js/i18n.js';
 import { catalogIndex, search, norm } from '../js/search.js';
 
@@ -28,6 +28,23 @@ check('cada mueble tiene un id único', () => {
   const ids = MODELS.map(m => m.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/, `id no válido: ${id}`);
+});
+
+check('no hay más muebles que el máximo', () => assert.ok(MODELS.length <= MAX_MODELS, `${MODELS.length} muebles; el máximo es ${MAX_MODELS} (MAX_MODELS en models/index.js)`));
+check('portada: cada tipo está en una sola sección y con textos en los 4 idiomas', () => {
+  assert.deepEqual(SECTIONS.flatMap(s => s.cats).sort(), [...CATS].sort());
+  for (const l of LANGS) {
+    for (const s of SECTIONS) assert.ok(T[l].sections[s.id], `${l}: falta sections.${s.id}`);
+    for (const c of CATS) assert.ok(T[l].cats[c] && T[l].catOne[c], `${l}: falta el tipo ${c}`);
+  }
+});
+check('portada: los tamaños de una familia van juntos en una ficha', () => {
+  const groups = groupFamilies(MODELS), fam = groups.filter(g => g.items);
+  assert.deepEqual(fam.map(g => g.family), Object.keys(FAMILIES));
+  assert.equal(groups.flatMap(g => g.items || [g]).length, MODELS.length, 'se pierde o se repite algún mueble');
+  for (const g of fam) assert.ok(g.items.every(m => m.variant) && MODELS.some(m => m.id === FAMILIES[g.family].cover));
+  const two = MODELS.filter(m => m.family).slice(0, 2);
+  assert.ok(groupFamilies(two).every((g, i) => g === two[i] && !g.items), 'con pocos resultados se ven sueltos');
 });
 
 for (const m of MODELS) {
@@ -57,7 +74,10 @@ for (const m of MODELS) {
     }
     assert.ok(parts.length > 0, 'no hay piezas');
     for (const p of parts) assert.ok(p.step >= 0 && p.step < b.steps.length && !b.steps[p.step].mode, `la pieza ${p.key} aparece en un paso que no existe o no es de montaje (${p.step})`);
-    for (const a of assemblies) assert.ok(a.moveStep > 0 && a.moveStep < b.steps.length, 'moveStep fuera de rango');
+    for (const a of assemblies) {
+      const moves = [...(a.via || []).map(v => v.step), a.moveStep];
+      assert.ok(moves.every((x, i) => x > (i ? moves[i - 1] : 0) && x < b.steps.length), 'via o moveStep fuera de rango o desordenados');
+    }
     if (!fs.existsSync(new URL('../' + thumbOf(m), import.meta.url))) console.log(`   (aviso: falta la miniatura ${thumbOf(m)}; el catálogo mostrará un dibujo genérico)`);
   });
 }
@@ -90,8 +110,13 @@ check('buscador: armarios', () => {
   assert.ok(!ids('armario').some(id => id.startsWith('kallax')), 'armario no debe sacar estanterías');
   assert.ok(ids('kast').includes('kallax-4x4') && ids('kast').includes('ankarudden-armario'), 'kast');
 });
+check('buscador: muebles nuevos', () => {
+  const first = { 'billy-libreria': ['billy', '80x202', 'librería'], 'rast-comoda': ['rast', 'cómoda', 'commode', 'ladekast', '60x59'], 'neiden-cama': ['neiden', 'cama', 'lit', 'bed', '90x200'],
+    'pinntorp-silla': ['pinntorp', 'silla', 'chaise', 'stoel', 'chair'], 'lack-mueble-tv': ['mueble tv', 'televisión', 'tv bench', '90x36'], 'lagkapten-adils-escritorio': ['lagkapten', 'adils', '120x60'] };
+  for (const [id, qs] of Object.entries(first)) for (const q of qs) assert.equal(ids(q)[0], id, q);
+});
 check('buscador: sin resultados', () => {
-  assert.deepEqual(ids('billy'), []);
+  assert.deepEqual(ids('poang'), []);
   assert.equal(ids('').length, MODELS.length);
 });
 

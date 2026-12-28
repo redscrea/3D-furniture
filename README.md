@@ -8,7 +8,17 @@ Muebles disponibles:
 - **KALLAX 182 × 182 cm + INLÄGG + 2 patas OLOV** (estantería con escritorio)
 - **KALLAX** en 6 tamaños: 2 × 2, 1 × 4, 2 × 4, 3 × 4, 4 × 4 y 5 × 5 cubos (salen de un único generador)
 - **LACK** mesa auxiliar 55 × 55 cm
-- **ANKARUDDEN** armario de puertas correderas con 2 cajones, 98 × 60 × 190 cm (sección «Armarios»)
+- **LACK** mueble de TV 90 × 36 × 45 cm
+- **LAGKAPTEN + ADILS** escritorio 120 × 60 cm
+- **BILLY** librería 80 × 28 × 202 cm
+- **ANKARUDDEN** armario de puertas correderas con 2 cajones, 98 × 60 × 190 cm
+- **RAST** cómoda de 3 cajones 60 × 35 × 59 cm
+- **NEIDEN** cama 90 × 200 cm
+- **PINNTORP** silla
+
+Son 15 en total, que es el máximo por ahora (`MAX_MODELS` en `models/index.js`; `npm test` avisa si se supera).
+
+La portada está dividida en 4 secciones (`SECTIONS` en `models/index.js`) y los tamaños de KALLAX van juntos en una sola ficha (`FAMILIES`).
 
 > Proyecto independiente, sin relación con IKEA. Antes de publicarlo en abierto, consulta la sección «Antes de lanzar».
 
@@ -30,7 +40,9 @@ montaje-3d/
 │   ├── kallax.js     Generador de KALLAX de cualquier tamaño
 │   ├── kallax-escritorio.js  KALLAX 5 × 5 + INLÄGG + OLOV
 │   ├── lack.js       Mesa LACK
-│   └── ankarudden.js Armario ANKARUDDEN (se monta tumbado y se pone de pie)
+│   ├── ankarudden.js Armario ANKARUDDEN (se monta tumbado y se pone de pie)
+│   ├── billy.js, rast.js, lack-tv.js, lagkapten.js, neiden.js, pinntorp.js  Un archivo por mueble
+│   └── comun.js      Iconos, nombres de herrajes y pie de página que comparten varios muebles
 ├── img/miniaturas/   Imagen de cada mueble para el catálogo (<id>.webp)
 ├── js/
 │   ├── app.js        Motor de la guía: escena 3D, animaciones, pasos y chat (igual para todos los muebles)
@@ -133,9 +145,10 @@ npm run test:api         # servidor del chat, sin gastar créditos
    - `ai`: `about` (qué se está montando, en inglés) y `notes` (reglas de seguridad para la IA).
    - `bounds`: medidas aproximadas `{ w, h, d }`.
 
-   Las piezas se crean con `ctx.box`, `ctx.cyl`, `ctx.group` y se añaden con `ctx.addPart({ key, obj, step, sub, enter })`. Para algo que se monta aparte y luego se gira (un tablero boca abajo), usa `ctx.assembly(...)`. En `js/app.js` está explicado cada parámetro.
+   Las piezas se crean con `ctx.box`, `ctx.cyl`, `ctx.group` y se añaden con `ctx.addPart({ key, obj, step, sub, enter })`. Para algo que se monta aparte y luego se gira (un tablero boca abajo), usa `ctx.assembly(...)`; si hay que girarlo más de una vez, añade posturas intermedias con `via`. En `js/app.js` está explicado cada parámetro.
 2. **Añádelo al catálogo** en `models/index.js`: `id`, `file`, `cats`, `name`, `sub` en los 4 idiomas, `size`, `steps`, `articles` y palabras de búsqueda en `kw`. Un KALLAX de otro tamaño es una sola línea: `kallax(columnas, filas, ancho, alto)`.
-   Si es un **tipo de mueble nuevo** (como pasó con los armarios, `wardrobe`): añádelo a `CATS` en `models/index.js`, a `cats` y `catOne` de cada idioma y a `CAT_KEYWORDS` en `js/i18n.js`, y su dibujo genérico en `ICON_PLACEHOLDER` de `js/catalog.js`.
+   Si es un **tipo de mueble nuevo** (como pasó con los armarios, `wardrobe`): añádelo a `CATS` en `models/index.js`, a `cats` y `catOne` de cada idioma y a `CAT_KEYWORDS` en `js/i18n.js`, su dibujo genérico en `ICON_PLACEHOLDER` de `js/catalog.js`, y a una sección de la portada en `SECTIONS`.
+   Si es **otro tamaño de un mueble que ya está**, ponle `family` y `variant`: a partir de 3 tamaños, la portada los junta en una ficha.
 3. **Haz la miniatura**: abre `montaje.html?m=<id>&miniatura=1`, pulsa «Descargar miniatura» y guarda la imagen como `img/miniaturas/<id>.webp`. Si no hay miniatura, el catálogo muestra un dibujo genérico.
 4. **Comprueba** con `npm run test:catalogo`: avisa si faltan textos en algún idioma, si el número de pasos no coincide, etc.
 
@@ -177,6 +190,7 @@ npm run test:api         # servidor del chat, sin gastar créditos
 - [ ] **Tamaños nuevos de KALLAX**: se ha supuesto la misma estructura que en el 5 × 5 (baldas largas horizontales + separadores cortos) y, en los de 1 columna, que las baldas se fijan primero a un lateral. Comparar con el manual de cada tamaño. Tampoco está comprobado cuántas fijaciones a la pared trae cada uno (por eso no se muestra la cantidad).
 - [ ] **LACK**: medidas aproximadas (tablero de 5 cm, patas de 5 × 5 cm) y orden reconstruido (en algunas cajas los tornillos de doble rosca ya vienen en las patas). Comparar con su manual.
 - [ ] **ANKARUDDEN** (manual AA-2615997): la guía agrupa los 58 pasos del manual en 21 pasos de montaje (23 contando «Revisa las piezas» y «¡Listo!») y dice en cada paso cuáles son. Medidas de las piezas aproximadas (tableros de 1,6 cm, zócalo de 5 cm, cajones de unos 20 cm de alto). Supuestos: dónde van exactamente los 2 travesaños y los 2 zócalos, la posición de las 6 patas de plástico (en la guía van después del lateral derecho; en el manual, paso 23, antes) y que la trasera son dos mitades unidas en el centro. Los topes de las puertas (paso 45) solo se mencionan, no se dibujan.
+- [ ] **BILLY, RAST, LACK TV, LAGKAPTEN + ADILS, NEIDEN y PINNTORP**: los pasos resumen los manuales oficiales (AA-1823127-9, AA-2551057-4, AA-837205-7, AA-844478-7, AA-2044866-4 y AA-2423708-2) y cada paso dice cuáles cubre. Las medidas exteriores son las de ikea.com (diciembre de 2026); grosores, alturas de baldas y secciones de las maderas son aproximados. En LACK TV los 4 soportes se ven a la vez (en el manual, de dos en dos). En NEIDEN se dibuja un somier que no viene incluido.
 - [ ] Revisión de las traducciones NL y FR por hablantes nativos.
 - [ ] Probarlo montando el mueble de verdad, con el móvil.
 - [ ] Hablar con IKEA. Los manuales y los nombres de producto son suyos.

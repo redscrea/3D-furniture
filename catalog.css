@@ -34,12 +34,27 @@ body{display:flex;flex-direction:column;min-height:100%}
 .tag{position:absolute;top:10px;left:10px;font:600 11.5px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 9px}
 .tag.soft{background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--muted);border:1px solid var(--line)}
 .info{padding:14px 16px 6px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info h2{font:700 24px/1 var(--display);margin:0;letter-spacing:.01em}
+.info .name{font:700 24px/1 var(--display);margin:0;letter-spacing:.01em}
 .sub{margin:0;font-size:14px;line-height:1.35}
 .meta{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
 .meta .size{color:var(--ink);font-weight:600}
 .go{padding:10px 16px 14px;font:600 14px/1 var(--body);color:var(--accent)}
 .mcard:hover .go{text-decoration:underline;text-underline-offset:3px}
+
+.group+.group{margin-top:34px}
+.group>h2{font:700 28px/1 var(--display);margin:0 0 14px;letter-spacing:.01em}
+/* Familia: un mueble con varios tamaños ocupa dos columnas */
+.grid .wide{grid-column:span 2}
+.family{flex-direction:row}
+.family:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.family .thumb{flex:0 0 44%;aspect-ratio:auto;min-height:100%}
+.family .thumb img{position:absolute;inset:0}
+.family .info{padding-bottom:16px;min-width:0}
+.sizes{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sizes a{display:flex;flex-direction:column;gap:4px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.1}
+.sizes a:hover{border-color:var(--ink)}
+.sizes b{font:700 19px/1 var(--display)}
+.sizes span{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .empty{border:1px dashed var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:680px}
 .empty h2{font:700 28px/1 var(--display);margin:0}
@@ -59,10 +74,14 @@ body{display:flex;flex-direction:column;min-height:100%}
   .search kbd{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .info{padding:10px 11px 4px}
-  .info h2{font-size:19px}
+  .info .name{font-size:19px}
   .sub{font-size:13px}
   .go{display:none}
+  .family .thumb{flex-basis:36%}
+  .sizes{gap:6px}
+  .sizes a{padding:9px 8px}
+  .group>h2{font-size:24px}
   header{padding:10px 16px}
 }
-@media (max-width:360px){ .grid{grid-template-columns:1fr} }
+@media (max-width:360px){ .grid{grid-template-columns:1fr} .grid .wide{grid-column:auto} .family{flex-direction:column} .family .thumb{flex:none;aspect-ratio:4/3;min-height:0} }
 @media (prefers-reduced-motion: reduce){ .mcard{transition:none} .mcard:hover{transform:none} }
