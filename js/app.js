@@ -120,12 +120,13 @@ const parts = []; const pickables = []; const assemblies = [];
  *  parent  un subconjunto creado con assembly(), si la pieza va dentro de él
  *  tag/reEnter  para volver a animar la pieza en un paso posterior (paso con reanimate: tag)
  *  zx      cuánto se separa hacia delante en la vista explotada; explode = desplazamiento exacto (opcional)
+ *  until   último paso en el que se ve (ayudas que no son del mueble, como una mesa de trabajo)
  *  spin    vueltas que da sobre su eje al entrar (tornillos, patas que se enroscan)
  */
-function addPart({ key, n, obj, parent = scene, step, sub = 0, enter = [0, 0, 0], tag = null, reEnter = [0, 0, 0], zx = 0, explode = null, spin = 0 }) {
+function addPart({ key, n, obj, parent = scene, step, sub = 0, enter = [0, 0, 0], tag = null, reEnter = [0, 0, 0], zx = 0, explode = null, spin = 0, until = null }) {
   const asm = assemblies.find(a => a.group === parent) || null;
   parent.add(obj);
-  const p = { key, n, obj, step, sub, tag, asm, spin, rot0: obj.rotation.y,
+  const p = { key, n, obj, step, sub, tag, asm, spin, until, rot0: obj.rotation.y,
     enter: new THREE.Vector3(...enter), reEnter: new THREE.Vector3(...reEnter), final: obj.position.clone(),
     explode: explode ? new THREE.Vector3(...explode) : null, zx, meshes: [], anim: null };
   obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.base = o.material.color.clone(); o.userData.part = p; p.meshes.push(o); pickables.push(o); } });
@@ -135,11 +136,13 @@ function addPart({ key, n, obj, parent = scene, step, sub = 0, enter = [0, 0, 0]
  * Subconjunto que se monta aparte y luego se mueve a su sitio (por ejemplo, un tablero
  * boca abajo que se gira). Antes de moveStep está en «staged»; en moveStep viaja con una
  * animación (arc = cuánto sube por el camino); después queda en «final».
+ * via: posturas intermedias, si hay que girarlo más de una vez: [{ step, p, r }, …] en orden.
  * Poses: { p:[x,y,z], r:[giroX,giroY,giroZ] } en radianes.
  */
-function assembly({ staged, final, moveStep, arc = 60 }) {
+function assembly({ staged, via = [], final, moveStep, arc = 60 }) {
   const pose = o => ({ p: new THREE.Vector3(...o.p), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.r || [0, 0, 0]))) });
-  const a = { group: new THREE.Group(), staged: pose(staged), final: pose(final), moveStep, arc, tween: null };
+  const a = { group: new THREE.Group(), arc, tween: null,
+    poses: [{ step: -1, ...pose(staged) }, ...via.map(v => ({ step: v.step, ...pose(v) })), { step: moveStep, ...pose(final) }] };
   scene.add(a.group); assemblies.push(a);
   return a.group;
 }
@@ -159,7 +162,7 @@ Object.assign(sun.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh, n
 wall.visible = !SHOT && built.wall !== false;
 
 for (const p of parts) {
-  if (p.explode) continue;
+  if (p.explode || p.until != null) continue;
   if (p.asm) { p.explode = new THREE.Vector3(0, 10, p.zx || 40); continue; }
   const c = new THREE.Box3().setFromObject(p.obj).getCenter(new THREE.Vector3());
   p.explode = new THREE.Vector3((c.x - B.cx) * .32, (c.y - B.h / 2) * .48, p.zx);
@@ -278,12 +281,12 @@ function go(i, animate = true) {
   const s = STEPS[cur], mode = s.mode, now = performance.now() / 1000;
   for (const p of parts) {
     const target = p.final.clone(); let from = null, delay = 0, hl = false, vis;
-    if (mode) { vis = true; if (mode === 'explode') target.add(p.explode); if (animate) from = p.obj.visible ? p.obj.position.clone() : target.clone(); }
+    if (mode) { vis = p.until == null; if (mode === 'explode' && p.explode) target.add(p.explode); if (animate) from = p.obj.visible ? p.obj.position.clone() : target.clone(); }
     else {
-      vis = p.step <= cur;
+      vis = p.step <= cur && (p.until == null || cur <= p.until);
       if (p.step === cur) { hl = true; if (animate) { from = p.final.clone().add(p.enter); delay = p.sub * STAG; } }
       if (s.reanimate && p.tag === s.reanimate) { hl = true; if (animate) { from = p.final.clone().add(p.reEnter); delay = p.sub * STAG * .5; } }
-      if (p.asm && cur === p.asm.moveStep) hl = true;
+      if (p.asm && p.asm.poses.some(q => q.step === cur)) hl = true;
     }
     p.obj.visible = vis;
     p.obj.rotation.y = p.rot0;
@@ -293,8 +296,9 @@ function go(i, animate = true) {
   }
   for (const a of assemblies) {
     a.tween = null;
-    if (!mode && cur === a.moveStep && animate && DUR > 0) { setPose(a, a.staged); a.tween = { t0: now + .2, dur: 1.9 }; }
-    else setPose(a, mode || cur >= a.moveStep ? a.final : a.staged);
+    const k = mode ? a.poses.length - 1 : a.poses.filter(q => q.step <= cur).length - 1, to = a.poses[k];
+    if (!mode && k > 0 && cur === to.step && animate && DUR > 0) { setPose(a, a.poses[k - 1]); a.tween = { from: a.poses[k - 1], to, t0: now + .2, dur: 1.9 }; }
+    else setPose(a, to);
   }
   controls.autoRotate = mode === 'final' && !reduced && !SHOT;
   tweenCam(s.cam, animate);
@@ -323,8 +327,8 @@ function tick() {
   for (const a of assemblies) {
     if (!a.tween) continue;
     const u = Math.min(1, Math.max(0, (now - a.tween.t0) / a.tween.dur)), e = easeIO(u);
-    a.group.position.lerpVectors(a.staged.p, a.final.p, e); a.group.position.y += Math.sin(Math.PI * e) * a.arc;
-    a.group.quaternion.slerpQuaternions(a.staged.q, a.final.q, e);
+    a.group.position.lerpVectors(a.tween.from.p, a.tween.to.p, e); a.group.position.y += Math.sin(Math.PI * e) * a.arc;
+    a.group.quaternion.slerpQuaternions(a.tween.from.q, a.tween.to.q, e);
     if (u >= 1) a.tween = null;
   }
   if (camTween) {
