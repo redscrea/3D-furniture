@@ -31,7 +31,7 @@ montaje-3d/
 ├── index.html        Portada: catálogo con buscador
 ├── montaje.html      Guía 3D de un mueble (montaje.html?m=<id>)
 ├── legal.html        Aviso legal, privacidad, cookies y condiciones de uso (ES / NL / FR / EN)
-├── base.css          Estilos comunes (colores claro/oscuro, fuentes, cabecera)
+├── base.css          Estilos comunes (tema oscuro, el único, fuentes, cabecera)
 ├── catalog.css       Estilos del catálogo
 ├── styles.css        Estilos de la guía
 ├── legal.css         Estilos de la página legal
