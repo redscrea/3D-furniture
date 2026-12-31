@@ -194,7 +194,7 @@ npm run test:api         # servidor del chat, sin gastar créditos
 - [ ] Revisión de las traducciones NL y FR por hablantes nativos.
 - [ ] Probarlo montando el mueble de verdad, con el móvil.
 - [ ] Hablar con IKEA. Los manuales y los nombres de producto son suyos.
-- [x] Aviso legal, política de privacidad (RGPD), política de cookies y condiciones de uso en `legal.html` (ES/NL/FR/EN), enlazados desde el pie del catálogo, de la guía y desde el chat. Falta poner el email de contacto en lugar de `{{EMAIL}}` y que un hablante nativo revise NL y FR.
+- [x] Aviso legal, política de privacidad (RGPD), política de cookies y condiciones de uso en `legal.html` (ES/NL/FR/EN), enlazados desde el pie del catálogo, de la guía y desde el chat. Falta que un hablante nativo revise NL y FR.
 - [ ] Si añades estadísticas (también Vercel Analytics), publicidad o cualquier servicio externo: antes hay que poner un banner de cookies con «Aceptar» y «Rechazar» al mismo nivel y actualizar `legal.html`.
 - [ ] Si la web pasa a ser un negocio (anuncios, pagos, empresa): añadir dirección postal, número de empresa (BCE) y, si toca, IVA en el aviso legal. Vercel Hobby es solo para uso no comercial.
 - [ ] Si añades muebles de otras marcas o productos, añade sus nombres a la frase de marcas de `legal.html` (cuatro idiomas).

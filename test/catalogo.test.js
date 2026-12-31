@@ -140,7 +140,7 @@ check('legal: los nombres de producto del catálogo aparecen en la frase de marc
   const names = [...new Set(MODELS.flatMap(m => m.name.split('+').map(n => n.trim())))];
   for (const l of LANGS) for (const n of names) assert.ok(articles[l].includes(n), `legal.html (${l}): añade «${n}» a la lista de marcas`);
 });
-if (legal.includes('{{EMAIL}}')) console.log('   (aviso: legal.html todavía tiene {{EMAIL}}; pon el email de contacto antes de publicar)');
+check('legal: el email de contacto está puesto', () => assert.ok(!legal.includes('{{') && /mailto:[^"\s@]+@[^"\s@]+\.[a-z]+"/.test(legal), 'legal.html: falta el email de contacto'));
 
 if (fails) { console.log(`\n${fails} comprobación(es) fallida(s)`); process.exit(1); }
 console.log('\nTodo bien.');
